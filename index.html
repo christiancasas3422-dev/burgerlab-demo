@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BurgerLab | Menú Digital & Pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Barra de navegación con selector tipo píldora -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo" id="brand-name">🍔 Burger<span>Lab</span></a>
+
+      <div class="view-switcher" role="tablist">
+        <button class="switch-btn active" data-tab="menu-view">Menú</button>
+        <button class="switch-btn" data-tab="ubicacion-view">Ubicación</button>
+      </div>
+
+      <button class="cart-btn" id="open-cart-btn">
+        <i class='bx bx-shopping-bag'></i>
+        <span>Mi Pedido</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- VISTA 1: MENÚ -->
+  <div id="menu-view" class="tab-view active">
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge-promo" id="promo-banner">🔥 Envío gratis en pedidos mayores a $15</span>
+        <h1 id="hero-title">Las mejores hamburguesas artesanales directo a tu puerta</h1>
+        <p id="hero-subtitle">Elige tus favoritos, personaliza tu pedido y envíalo por WhatsApp en segundos.</p>
+        <a href="#menu" class="btn-primary">Ver Menú <i class='bx bx-down-arrow-alt'></i></a>
+      </div>
+    </section>
+
+    <main id="menu" class="container menu-section">
+      <div class="section-header">
+        <h2>Nuestro Menú</h2>
+        <div class="filters" id="category-filters">
+          <button class="filter-btn active" data-category="todos">Todos</button>
+          <button class="filter-btn" data-category="hamburguesas">Hamburguesas</button>
+          <button class="filter-btn" data-category="combos">Combos</button>
+          <button class="filter-btn" data-category="bebidas">Bebidas</button>
+          <button class="filter-btn" data-category="postres">Postres</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-container"></div>
+    </main>
+  </div>
+
+  <!-- VISTA 2: UBICACIÓN DEL LOCAL -->
+  <div id="ubicacion-view" class="tab-view">
+    <section class="container location-page">
+      <div class="section-header">
+        <h2>Ubicación del Local</h2>
+        <p class="section-subtitle">Visítanos o retira tu pedido directamente en nuestro punto de atención</p>
+      </div>
+
+      <div class="location-wrapper">
+        <div class="info-column">
+          <div class="info-card">
+            <i class='bx bx-map'></i>
+            <h3>Dirección</h3>
+            <p id="business-address">Chitré, Herrera – Plaza Comercial, Local 4</p>
+          </div>
+          <div class="info-card">
+            <i class='bx bx-time-five'></i>
+            <h3>Horarios de Atención</h3>
+            <p id="business-hours">Lunes a Domingo: 11:30 AM – 10:30 PM</p>
+          </div>
+          <div class="info-card">
+            <i class='bx bxl-whatsapp'></i>
+            <h3>Atención Directa</h3>
+            <p>¿Tienes dudas sobre disponibilidad o mesas? Escríbenos usando el botón de WhatsApp en pantalla.</p>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31583.74957363459!2d-80.4494398!3d7.9631526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fb262f5a98993b7%3A0x6a2c7c0d233a6209!2sChitr%C3%A9%2C%20Provincia%20de%20Herrera!5e0!3m2!1ses!2spa!4v1700000000000!5m2!1ses!2spa"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Notificación Toast al agregar producto -->
+  <div class="toast" id="toast-notification">
+    <i class='bx bx-check-circle'></i>
+    <span id="toast-text">Producto agregado al pedido</span>
+  </div>
+
+  <!-- Botón flotante fijo de WhatsApp (Visible en ambas pestañas) -->
+  <button class="whatsapp-float" id="float-whatsapp-btn" title="Chatear por WhatsApp">
+    <i class='bx bxl-whatsapp'></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 <strong id="footer-brand">BurgerLab</strong>. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Panel lateral del Carrito -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Tu Pedido</h3>
+      <button class="close-cart" id="close-cart-btn"><i class='bx bx-x'></i></button>
+    </div>
+
+    <div class="cart-items" id="cart-items-container"></div>
+
+    <div class="cart-footer">
+      <div class="customer-details">
+        <input type="text" id="customer-name" placeholder="Tu nombre (ej. Carlos)" required>
+        <select id="delivery-type">
+          <option value="delivery">🛵 Delivery a domicilio (+$2.00)</option>
+          <option value="pickup">🏪 Retirar en el local (Gratis)</option>
+        </select>
+        <input type="text" id="customer-address" placeholder="Dirección o referencia de entrega">
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal-price">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío:</span>
+          <span id="cart-delivery-price">$2.00</span>
+        </div>
+        <div class="cart-total">
+          <span>Total a pagar:</span>
+          <strong id="cart-total-price">$0.00</strong>
+        </div>
+      </div>
+
+      <button class="btn-whatsapp" id="send-whatsapp-btn">
+        <i class='bx bxl-whatsapp'></i> Enviar Pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
