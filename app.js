@@ -2,10 +2,10 @@
 // 1. CONFIGURACIÓN DEL NEGOCIO (Fácil de editar por cliente)
 // =========================================================
 const CONFIG_NEGOCIO = {
-  nombre: "Grazza Panamá",
-  whatsapp: "50767035076", // Pon tu número real con 507 delante (sin +)
-  horario: "Todos los días: 11:30 AM – 10:30 PM",
-  direccion: "Plaza Spot 74, San Francisco, Ciudad de Panamá",
+  nombre: "BurgerLab",
+  whatsapp: "50767035076",
+  horario: "Lunes a Domingo: 11:30 AM – 10:30 PM",
+  direccion: "Chitré, Herrera – Plaza Comercial, Local 4",
   costoDelivery: 2.00,
   envioGratisDesde: 15.00
 };
